@@ -1,0 +1,36 @@
+###Test of Ultra Sonic Distance Sensor###
+###will read distance and print output###
+####On-board green LED will light up if distance is less than 30cm###
+
+from machine import Pin, time_pulse_us
+import time
+led = Pin("LED", Pin.OUT)
+
+SOUND_SPEED=340 # Speed of sound through the air
+TRIG_PULSE_DURATION_US=10
+
+trig_pin = Pin(13, Pin.OUT) # Trigger Pin
+echo_pin = Pin(12, Pin.IN)  # Echo Pin
+
+while True:
+    # Prepare the signal
+    trig_pin.value(0)
+    time.sleep_us(5)
+    # Create a 10 µs pulse
+    trig_pin.value(1)
+    time.sleep_us(TRIG_PULSE_DURATION_US)
+    trig_pin.value(0)
+
+    
+    ultrasound_duration = time_pulse_us(echo_pin, 1, 30000) # Returns the wave propagation time (in µs)
+    distance_cm = SOUND_SPEED * ultrasound_duration / 20000
+
+    print("Distance : ", distance_cm,  "cm")
+    time.sleep_ms(500)
+    
+    #On board LED to light up if closer than 30cm
+    if distance_cm <=30:
+        led.value(1) #on-board green led lights up
+    else:
+        led.value(0) #on-board green led switches off 
+
