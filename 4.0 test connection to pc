@@ -1,0 +1,9 @@
+###check connection to PC is working###
+###This code makes the on-board green LED light up for 3 seconds###
+
+from machine import Pin
+import time
+led = Pin("LED", Pin.OUT)
+led.value(1)
+time.sleep(3)
+led.value(0)
