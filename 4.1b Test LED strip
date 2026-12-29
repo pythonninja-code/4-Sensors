@@ -6,7 +6,7 @@ from neopixel import Neopixel
 
 #variables for the LED strip
 numpix = 10 # number of Pixels in the LED strip
-strip = Neopixel(numpix, 0, 15, "GRB") # change 15 to your signal Pin
+strip = Neopixel(numpix, 0, 0, "GRB") # change the GP0 value to the pin you are using
 
 #colour variables
 red = (255, 0, 0)
