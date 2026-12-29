@@ -1,0 +1,59 @@
+###Ultra Sonic Distance Sensor and LED strip###
+###will read distance and print output###
+###Various LED Strip pixels will light up depending on the distance###
+
+from machine import Pin, time_pulse_us
+import time
+from neopixel import Neopixel
+
+###variables for the LED strip###
+numpix = 10 # number of Pixels in the LED strip
+strip = Neopixel(numpix, 0, 0, "GRB") # Signal pin for LED strip control(change as required)
+#colour variables
+red = (255, 0, 0)
+blank = (0, 0, 0)
+
+###variables for the US Sensor###
+SOUND_SPEED=340 # Speed of sound through the air
+TRIG_PULSE_DURATION_US=10
+trig_pin = Pin(15, Pin.OUT) # Trigger Pin
+echo_pin = Pin(14, Pin.IN)  # Echo Pin
+
+###COMMANDS###
+
+while True:
+    # Prepare the signal
+    trig_pin.value(0)
+    time.sleep_us(5)
+    # Create a 10 µs pulse
+    trig_pin.value(1)
+    time.sleep_us(TRIG_PULSE_DURATION_US)
+    trig_pin.value(0)
+
+    
+    ultrasound_duration = time_pulse_us(echo_pin, 1, 30000) # Returns the wave propagation time (in µs)
+    distance_cm = SOUND_SPEED * ultrasound_duration / 20000
+
+    print("Distance : ", distance_cm,  "cm")
+    time.sleep_ms(500)
+    
+    #LED Strip  light up code
+    if distance_cm <=10:
+        strip.set_pixel_line(0,9,red)
+        strip.show()
+    elif distance_cm <= 30 and distance_cm >10:
+        strip.set_pixel_line(3,9,red)
+        strip.show()
+    elif distance_cm <=50 and distance_cm >30:
+        strip.set_pixel_line(6,9,red)
+        strip.show()
+    elif distance_cm <=80 and distance_cm >50:
+        strip.set_pixel_line(7,9,red)
+        strip.show()
+    elif distance_cm <=100 and distance_cm >80:
+        strip.set_pixel_line(8,9,red)
+        strip.show()
+    else:
+        strip.fill(blank)
+        strip.show()
+
